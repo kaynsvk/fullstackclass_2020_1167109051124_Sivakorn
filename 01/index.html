@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ศิวกรณ์ เอี่ยมทองคำ (เคน) | Developer Portfolio</title>
+  <meta name="description" content="ประวัติส่วนตัวและผลงานของ ศิวกรณ์ เอี่ยมทองคำ (เคน) นักศึกษาคณะวิทยาศาสตร์และเทคโนโลยี สาขาวิทยาการคอมพิวเตอร์ ชั้นปีที่ 3 | Developer (HTML, CSS, Python, Java)" />
+
+  <!-- Google Fonts: Prompt, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#090D16',
+              900: '#0F172A',
+              800: '#162033',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-surface-950 text-slate-200 selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION BAR
+  ========================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 border-b border-slate-800/80 bg-surface-950/80 backdrop-blur-md transition-all duration-300">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between">
+
+        <!-- Brand / Logo -->
+        <a href="#home" class="nav-scroll group flex items-center gap-3 focus:outline-none">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/10 font-mono text-sm font-semibold text-emerald-400 transition-colors group-hover:bg-emerald-500 group-hover:text-slate-950">
+            &lt;K/&gt;
+          </span>
+          <div class="leading-tight">
+            <span class="block text-base font-semibold tracking-tight text-white">Sivakorn</span>
+            <span class="block font-mono text-[11px] text-slate-400">Ken • Developer</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden items-center gap-8 md:flex" aria-label="Main Navigation">
+          <a href="#home" data-section="home" class="nav-link nav-scroll text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400">หน้าแรก</a>
+          <a href="#about" data-section="about" class="nav-link nav-scroll text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400">เกี่ยวกับฉัน</a>
+          <a href="#skills" data-section="skills" class="nav-link nav-scroll text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400">ทักษะ</a>
+          <a href="#portfolio" data-section="portfolio" class="nav-link nav-scroll text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400">ผลงาน</a>
+          <a href="contact.html" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-all hover:bg-emerald-400">
+            <i class="fa-regular fa-paper-plane text-xs"></i>
+            ติดต่อฉัน
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="เปิดเมนูนำทาง"
+          aria-expanded="false"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-surface-900 text-slate-200 transition-colors hover:border-emerald-500/50 hover:text-emerald-400 md:hidden"
+        >
+          <i id="menu-icon-open" class="fa-solid fa-bars text-base"></i>
+          <i id="menu-icon-close" class="fa-solid fa-xmark hidden text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-surface-950 px-6 pb-6 pt-3 md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="#home" class="nav-scroll rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-emerald-400">หน้าแรก</a>
+        <a href="#about" class="nav-scroll rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-emerald-400">เกี่ยวกับฉัน</a>
+        <a href="#skills" class="nav-scroll rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-emerald-400">ทักษะ</a>
+        <a href="#portfolio" class="nav-scroll rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-emerald-400">ผลงาน</a>
+        <a href="contact.html" class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400">
+          <i class="fa-regular fa-paper-plane text-xs"></i>
+          ติดต่อฉัน
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION
+    ========================================================== -->
+    <section id="home" class="hero-grid relative overflow-hidden pb-24 pt-16 lg:pb-32 lg:pt-24">
+      <!-- Ambient Glow -->
+      <div class="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-6xl px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+
+          <!-- Left Content -->
+          <div class="lg:col-span-7">
+            <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-300">
+              <span class="status-dot h-2 w-2 rounded-full bg-emerald-400"></span>
+              นักศึกษาวิทยาการคอมพิวเตอร์ ชั้นปีที่ 3 • พร้อมเรียนรู้และร่วมพัฒนาโปรเจค
+            </div>
+
+            <h1 class="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              สวัสดีครับ, ผม
+              <span class="mt-1 block bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
+                ศิวกรณ์ เอี่ยมทองคำ
+              </span>
+            </h1>
+
+            <p class="mt-4 font-mono text-base text-emerald-400 sm:text-lg">
+              &gt; Role: Developer <span class="text-slate-500">|</span> Ken
+            </p>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+              นักศึกษาชั้นปีที่ 3 คณะวิทยาศาสตร์และเทคโนโลยี สาขาวิทยาการคอมพิวเตอร์
+              ที่มีความสนใจด้านการพัฒนาซอฟต์แวร์และเว็บไซต์ ถนัดการเขียนโค้ดด้วย
+              <span class="font-medium text-slate-200">HTML, CSS, Python และ Java</span>
+              พร้อมนำความรู้ด้านอัลกอริทึมและโครงสร้างข้อมูลมาประยุกต์สร้างผลงานที่ใช้งานได้จริง
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#portfolio" class="nav-scroll inline-flex items-center gap-2.5 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-400">
+                <i class="fa-solid fa-code-branch"></i>
+                ดูผลงานของฉัน
+              </a>
+              <a href="contact.html" class="inline-flex items-center gap-2.5 rounded-xl border border-slate-700 bg-surface-900/80 px-6 py-3.5 text-sm font-medium text-slate-200 transition-all hover:border-emerald-500/50 hover:text-emerald-300">
+                <i class="fa-regular fa-envelope"></i>
+                ช่องทางติดต่อ
+              </a>
+            </div>
+
+            <!-- Quick Tech Tags -->
+            <div class="mt-10 flex flex-wrap items-center gap-2.5">
+              <span class="text-xs font-medium uppercase tracking-wider text-slate-500">Core Stack:</span>
+              <span class="rounded-lg border border-slate-800 bg-surface-900 px-3 py-1 font-mono text-xs text-orange-300">HTML5</span>
+              <span class="rounded-lg border border-slate-800 bg-surface-900 px-3 py-1 font-mono text-xs text-sky-300">CSS3</span>
+              <span class="rounded-lg border border-slate-800 bg-surface-900 px-3 py-1 font-mono text-xs text-yellow-300">Python</span>
+              <span class="rounded-lg border border-slate-800 bg-surface-900 px-3 py-1 font-mono text-xs text-rose-300">Java</span>
+            </div>
+          </div>
+
+          <!-- Right Profile + Terminal Card -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md">
+              <div class="overflow-hidden rounded-3xl border border-slate-800 bg-surface-900/90 p-6 shadow-2xl">
+                <!-- Window Dots -->
+                <div class="mb-5 flex items-center justify-between border-b border-slate-800 pb-4">
+                  <div class="flex items-center gap-2">
+                    <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+                    <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
+                    <span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
+                  </div>
+                  <span class="font-mono text-xs text-slate-500">ken_profile.json</span>
+                </div>
+
+                <!-- Avatar Monogram -->
+                <div class="mb-6 flex items-center gap-4">
+                  <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-500/20 to-teal-500/30 font-mono text-2xl font-bold text-emerald-300 shadow-lg shadow-emerald-500/10">
+                    SK
+                  </div>
+                  <div>
+                    <h2 class="text-lg font-semibold text-white">ศิวกรณ์ เอี่ยมทองคำ</h2>
+                    <p class="text-sm text-emerald-400">Developer (Ken)</p>
+                    <p class="mt-0.5 text-xs text-slate-400">Computer Science • Year 3</p>
+                  </div>
+                </div>
+
+                <!-- Code Snippet Card -->
+                <pre class="overflow-x-auto rounded-2xl border border-slate-800 bg-surface-950 p-4 font-mono text-xs leading-6 text-slate-300"><code><span class="text-slate-500">{</span>
+  <span class="text-emerald-400">"name"</span>: <span class="text-amber-300">"Sivakorn Aiemthongkam"</span>,
+  <span class="text-emerald-400">"nickname"</span>: <span class="text-amber-300">"Ken"</span>,
+  <span class="text-emerald-400">"role"</span>: <span class="text-amber-300">"Developer"</span>,
+  <span class="text-emerald-400">"faculty"</span>: <span class="text-amber-300">"Science &amp; Technology"</span>,
+  <span class="text-emerald-400">"major"</span>: <span class="text-amber-300">"Computer Science (Yr 3)"</span>,
+  <span class="text-emerald-400">"skills"</span>: [<span class="text-sky-300">"HTML"</span>, <span class="text-sky-300">"CSS"</span>, <span class="text-sky-300">"Python"</span>, <span class="text-sky-300">"Java"</span>]
+<span class="text-slate-500">}</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT & EDUCATION SECTION
+    ========================================================== -->
+    <section id="about" class="border-y border-slate-800/80 bg-surface-900/40 py-24">
+      <div class="mx-auto max-w-6xl px-6 lg:px-8">
+        <div class="reveal mb-14 max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// About Me</span>
+          <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">เกี่ยวกับฉัน</h2>
+          <p class="mt-3 text-slate-400">
+            ทำความรู้จักประวัติการศึกษา แนวคิดการทำงาน และความสนใจด้านการพัฒนาซอฟต์แวร์
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Education Card -->
+          <div class="reveal dev-card rounded-2xl border border-slate-800 bg-surface-900 p-7">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
+              <i class="fa-solid fa-graduation-cap text-xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white">ประวัติการศึกษา</h3>
+            <p class="mt-2 text-sm font-medium text-emerald-400">ปริญญาตรี ชั้นปีที่ 3</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              คณะวิทยาศาสตร์และเทคโนโลยี<br />
+              สาขาวิชาวิทยาการคอมพิวเตอร์
+            </p>
+          </div>
+
+          <!-- Focus Card -->
+          <div class="reveal dev-card rounded-2xl border border-slate-800 bg-surface-900 p-7">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-teal-500/10 text-teal-400">
+              <i class="fa-solid fa-laptop-code text-xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white">ความสนใจด้านงานพัฒนา</h3>
+            <p class="mt-2 text-sm font-medium text-teal-400">Software &amp; Web Development</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              สนใจการพัฒนาเว็บแอปพลิเคชัน การเขียนโปรแกรมเชิงวัตถุ (OOP) ด้วย Java และการแก้ปัญหาด้วย Python
+            </p>
+          </div>
+
+          <!-- Goal Card -->
+          <div class="reveal dev-card rounded-2xl border border-slate-800 bg-surface-900 p-7">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
+              <i class="fa-solid fa-rocket text-xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-white">เป้าหมาย</h3>
+            <p class="mt-2 text-sm font-medium text-cyan-400">Continuous Learning</p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              มุ่งเน้นการเขียนโค้ดที่สะอาด อ่านง่าย ดูแลรักษาได้ และพัฒนาทักษะสู่การเป็น Developer มืออาชีพ
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SKILLS SECTION
+    ========================================================== -->
+    <section id="skills" class="py-24">
+      <div class="mx-auto max-w-6xl px-6 lg:px-8">
+        <div class="reveal mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// Technical Skills</span>
+            <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">ทักษะด้านการพัฒนา</h2>
+          </div>
+          <p class="max-w-md text-sm text-slate-400">
+            ภาษาโปรแกรมและเทคโนโลยีหลักที่ใช้ในการเรียนและสร้างสรรค์โปรเจค
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- HTML -->
+          <div class="reveal dev-card rounded-2xl border border-slate-800 bg-surface-900 p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/10 text-orange-400">
+                <i class="fa-brands fa-html5 text-2xl"></i>
+              </div>
+              <span class="font-mono text-xs text-slate-400">Frontend</span>
+            </div>
+            <h3 class="text-lg font-semibold text-white">HTML</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              วางโครงสร้างหน้าเว็บด้วย Semantic HTML ที่เป็นระเบียบและรองรับ SEO
+            </p>
+            <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full w-[88%] rounded-full bg-gradient-to-r from-orange-500 to-amber-400"></div>
+            </div>
+          </div>
+
+          <!-- CSS -->
+          <div class="reveal dev-card rounded-2xl border border-slate-800 bg-surface-900 p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400">
+                <i class="fa-brands fa-css3-alt text-2xl"></i>
+              </div>
+              <span class="font-mono text-xs text-slate-400">Styling</span>
+            </div>
+            <h3 class="text-lg font-semibold text-white">CSS</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              ออกแบบ Layout แบบ Responsive ด้วย Flexbox, Grid และตกแต่ง UI ให้ทันสมัย
+            </p>
+            <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full w-[85%] rounded-full bg-gradient-to-r from-sky-500 to-cyan-400"></div>
+            </div>
+          </div>
+
+          <!-- Python -->
+          <div class="reveal dev-card rounded-2xl border border-slate-800 bg-surface-900 p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-500/10 text-yellow-400">
+                <i class="fa-brands fa-python text-2xl"></i>
+              </div>
+              <span class="font-mono text-xs text-slate-400">Programming</span>
+            </div>
+            <h3 class="text-lg font-semibold text-white">Python</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              เขียนสคริปต์ประมวลผลข้อมูล อัลกอริทึม และพัฒนาโปรแกรมอัตโนมัติ
+            </p>
+            <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full w-[82%] rounded-full bg-gradient-to-r from-yellow-400 to-emerald-400"></div>
+            </div>
+          </div>
+
+          <!-- Java -->
+          <div class="reveal dev-card rounded-2xl border border-slate-800 bg-surface-900 p-6">
+            <div class="mb-4 flex items-center justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400">
+                <i class="fa-brands fa-java text-2xl"></i>
+              </div>
+              <span class="font-mono text-xs text-slate-400">OOP / Backend</span>
+            </div>
+            <h3 class="text-lg font-semibold text-white">Java</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              พัฒนาแอปพลิเคชันเชิงวัตถุ (OOP) โครงสร้างข้อมูล และระบบจัดการข้อมูล
+            </p>
+            <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full w-[80%] rounded-full bg-gradient-to-r from-rose-500 to-orange-400"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PORTFOLIO / PROJECTS SECTION
+    ========================================================== -->
+    <section id="portfolio" class="border-t border-slate-800/80 bg-surface-900/40 py-24">
+      <div class="mx-auto max-w-6xl px-6 lg:px-8">
+        <div class="reveal mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// Featured Work</span>
+            <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">ผลงานและโปรเจค</h2>
+            <p class="mt-2 text-sm text-slate-400">
+              ตัวอย่างผลงานด้านเว็บและซอฟต์แวร์ที่พัฒนาด้วย HTML, CSS, Python และ Java
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="กรองผลงานตามหมวดหมู่">
+            <button type="button" data-filter="all" class="filter-btn active rounded-xl border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 transition-all hover:border-emerald-500/60">
+              ทั้งหมด
+            </button>
+            <button type="button" data-filter="web" class="filter-btn rounded-xl border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 transition-all hover:border-emerald-500/60">
+              HTML &amp; CSS
+            </button>
+            <button type="button" data-filter="python" class="filter-btn rounded-xl border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 transition-all hover:border-emerald-500/60">
+              Python
+            </button>
+            <button type="button" data-filter="java" class="filter-btn rounded-xl border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 transition-all hover:border-emerald-500/60">
+              Java
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid gap-6 md:grid-cols-2">
+          <!-- Project 1 -->
+          <article data-category="web" class="project-card reveal dev-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-surface-900 p-7">
+            <div>
+              <div class="mb-4 flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
+                  <i class="fa-solid fa-globe text-lg"></i>
+                </span>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">Web Project</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white">Personal Developer Portfolio</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                เว็บไซต์แนะนำตัวและรวมผลงานแบบ Responsive ออกแบบโทน Dark Developer รองรับการแสดงผลทั้งคอมพิวเตอร์และมือถือ พร้อมระบบกรองผลงานและหน้าติดต่อ
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-5">
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-orange-300">HTML</span>
+                <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-sky-300">CSS</span>
+              </div>
+              <a href="#home" class="nav-scroll inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300">
+                ดูรายละเอียด <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-category="python" class="project-card reveal dev-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-surface-900 p-7">
+            <div>
+              <div class="mb-4 flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-yellow-500/10 text-yellow-400">
+                  <i class="fa-brands fa-python text-xl"></i>
+                </span>
+                <span class="rounded-full border border-yellow-500/30 bg-yellow-500/10 px-3 py-1 font-mono text-[11px] text-yellow-300">Python App</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white">Student Data &amp; Grade Analyzer</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                โปรแกรมวิเคราะห์ข้อมูลคะแนนและสรุปเกรดเฉลี่ยด้วย Python รองรับการอ่านไฟล์ CSV คำนวณสถิติอัตโนมัติ และส่งออกรายงานผลได้อย่างรวดเร็ว
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-5">
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-yellow-300">Python</span>
+                <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-slate-300">CSV / Logic</span>
+              </div>
+              <a href="contact.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300">
+                สอบถามโปรเจค <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-category="java" class="project-card reveal dev-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-surface-900 p-7">
+            <div>
+              <div class="mb-4 flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400">
+                  <i class="fa-brands fa-java text-xl"></i>
+                </span>
+                <span class="rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 font-mono text-[11px] text-rose-300">Java OOP</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white">Inventory Management System</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                ระบบจัดการคลังสินค้าด้วยภาษา Java ตามหลักการเขียนโปรแกรมเชิงวัตถุ (OOP) รองรับการเพิ่ม ลบ แก้ไข ค้นหาสินค้า และตรวจสอบยอดคงเหลือ
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-5">
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-rose-300">Java</span>
+                <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-slate-300">OOP</span>
+              </div>
+              <a href="contact.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300">
+                สอบถามโปรเจค <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-category="web" class="project-card reveal dev-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-surface-900 p-7">
+            <div>
+              <div class="mb-4 flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400">
+                  <i class="fa-solid fa-layer-group text-lg"></i>
+                </span>
+                <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 font-mono text-[11px] text-sky-300">UI / Web</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white">Responsive Landing Page</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                หน้าเว็บประชาสัมพันธ์สินค้าและบริการที่เน้นความสวยงาม อ่านง่าย โหลดเร็ว และจัดวางโครงสร้างด้วย HTML5 และ CSS3 Grid/Flexbox
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-5">
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-orange-300">HTML</span>
+                <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-sky-300">CSS</span>
+              </div>
+              <a href="contact.html" class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300">
+                สอบถามโปรเจค <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CALL TO ACTION BANNER
+    ========================================================== -->
+    <section class="py-20">
+      <div class="mx-auto max-w-5xl px-6 lg:px-8">
+        <div class="reveal relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-surface-900 via-surface-900 to-emerald-950/50 p-10 text-center sm:p-14">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">Let's Connect</span>
+          <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+            สนใจพูดคุยหรือร่วมพัฒนาโปรเจคด้วยกันไหมครับ?
+          </h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm text-slate-400 sm:text-base">
+            สามารถติดต่อสอบถามเรื่องงานพัฒนา โปรเจค หรือโอกาสฝึกงานด้าน Developer ได้ทุกเมื่อครับ
+          </p>
+          <div class="mt-8">
+            <a href="contact.html" class="inline-flex items-center gap-2.5 rounded-xl bg-emerald-500 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-400">
+              <i class="fa-regular fa-paper-plane"></i>
+              ไปที่หน้าติดต่อ
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       7. FOOTER
+  ========================================================== -->
+  <footer class="border-t border-slate-800/80 bg-surface-950 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-center sm:flex-row sm:text-left lg:px-8">
+      <div>
+        <p class="text-sm font-medium text-white">ศิวกรณ์ เอี่ยมทองคำ (เคน)</p>
+        <p class="mt-1 text-xs text-slate-500">
+          &copy; <span id="current-year"></span> Sivakorn Aiemthongkam • Computer Science Year 3
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <a href="contact.html" class="text-xs transition-colors hover:text-emerald-400">ติดต่อฉัน</a>
+        <span class="text-slate-700">|</span>
+        <a href="#home" class="nav-scroll text-xs transition-colors hover:text-emerald-400">กลับขึ้นด้านบน ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External Script -->
+  <script src="script.js"></script>
+</body>
+</html>

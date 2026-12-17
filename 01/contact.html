@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ติดต่อฉัน | ศิวกรณ์ เอี่ยมทองคำ (เคน)</title>
+  <meta name="description" content="ช่องทางติดต่อ ศิวกรณ์ เอี่ยมทองคำ (เคน) นักศึกษาวิทยาการคอมพิวเตอร์ ชั้นปีที่ 3 | Developer" />
+
+  <!-- Google Fonts: Prompt, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#090D16',
+              900: '#0F172A',
+              800: '#162033',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-surface-950 text-slate-200 selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Sticky Navigation Bar -->
+  <header id="navbar" class="sticky top-0 z-50 border-b border-slate-800/80 bg-surface-950/80 backdrop-blur-md transition-all duration-300">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between">
+        <a href="index.html" class="group flex items-center gap-3 focus:outline-none">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/10 font-mono text-sm font-semibold text-emerald-400 transition-colors group-hover:bg-emerald-500 group-hover:text-slate-950">
+            &lt;K/&gt;
+          </span>
+          <div class="leading-tight">
+            <span class="block text-base font-semibold tracking-tight text-white">Sivakorn</span>
+            <span class="block font-mono text-[11px] text-slate-400">Ken • Developer</span>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-8 md:flex" aria-label="Main Navigation">
+          <a href="index.html#home" class="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400">หน้าแรก</a>
+          <a href="index.html#about" class="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400">เกี่ยวกับฉัน</a>
+          <a href="index.html#skills" class="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400">ทักษะ</a>
+          <a href="index.html#portfolio" class="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400">ผลงาน</a>
+          <a href="contact.html" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950">
+            <i class="fa-regular fa-paper-plane text-xs"></i>
+            ติดต่อฉัน
+          </a>
+        </nav>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="เปิดเมนูนำทาง"
+          aria-expanded="false"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-surface-900 text-slate-200 transition-colors hover:border-emerald-500/50 hover:text-emerald-400 md:hidden"
+        >
+          <i id="menu-icon-open" class="fa-solid fa-bars text-base"></i>
+          <i id="menu-icon-close" class="fa-solid fa-xmark hidden text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-surface-950 px-6 pb-6 pt-3 md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="index.html#home" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-emerald-400">หน้าแรก</a>
+        <a href="index.html#about" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-emerald-400">เกี่ยวกับฉัน</a>
+        <a href="index.html#skills" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-emerald-400">ทักษะ</a>
+        <a href="index.html#portfolio" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-emerald-400">ผลงาน</a>
+        <a href="contact.html" class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950">
+          <i class="fa-regular fa-paper-plane text-xs"></i>
+          ติดต่อฉัน
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero-grid py-20 lg:py-24">
+    <div class="mx-auto max-w-5xl px-6 lg:px-8">
+      <!-- Page Header -->
+      <div class="mb-14 text-center">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// Get In Touch</span>
+        <h1 class="mt-3 text-3xl font-bold text-white sm:text-5xl">ติดต่อ ศิวกรณ์ (เคน)</h1>
+        <p class="mx-auto mt-4 max-w-xl text-sm text-slate-400 sm:text-base">
+          หากสนใจพูดคุยเรื่องงานพัฒนาซอฟต์แวร์ โปรเจคร่วมกัน หรือโอกาสฝึกงาน สามารถส่งข้อความผ่านฟอร์มด้านล่างได้เลยครับ
+        </p>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-12">
+        <!-- Left: Contact Info Cards -->
+        <div class="space-y-4 lg:col-span-5">
+          <div class="dev-card rounded-2xl border border-slate-800 bg-surface-900 p-6">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
+                <i class="fa-solid fa-user-graduate"></i>
+              </div>
+              <div>
+                <h2 class="text-sm font-semibold text-white">ข้อมูลนักศึกษา</h2>
+                <p class="mt-1 text-sm text-slate-300">ศิวกรณ์ เอี่ยมทองคำ (เคน)</p>
+                <p class="mt-0.5 text-xs text-slate-400">คณะวิทยาศาสตร์และเทคโนโลยี สาขาวิทยาการคอมพิวเตอร์ ชั้นปีที่ 3</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dev-card rounded-2xl border border-slate-800 bg-surface-900 p-6">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-500/10 text-teal-400">
+                <i class="fa-regular fa-envelope"></i>
+              </div>
+              <div>
+                <h2 class="text-sm font-semibold text-white">อีเมล (Email)</h2>
+                <p class="mt-1 font-mono text-xs text-emerald-300">sivakorn.ken@example.com</p>
+                <p class="mt-1 text-xs text-slate-500">*สามารถแก้ไขอีเมลจริงได้ใน contact.html</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dev-card rounded-2xl border border-slate-800 bg-surface-900 p-6">
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div>
+                <h2 class="text-sm font-semibold text-white">GitHub / โซเชียล</h2>
+                <p class="mt-1 font-mono text-xs text-slate-300">github.com/sivakorn-ken</p>
+                <p class="mt-1 text-xs text-slate-500">*สามารถเปลี่ยนเป็นลิงก์ GitHub จริงของเคนได้</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="index.html" class="inline-flex items-center gap-2 pt-2 text-sm font-medium text-emerald-400 transition-colors hover:text-emerald-300">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+            กลับไปหน้าประวัติส่วนตัว
+          </a>
+        </div>
+
+        <!-- Right: Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="rounded-3xl border border-slate-800 bg-surface-900 p-7 sm:p-9" novalidate>
+            <h2 class="text-xl font-semibold text-white">ส่งข้อความถึงฉัน</h2>
+            <p class="mt-1 text-xs text-slate-400">กรอกรายละเอียดด้านล่างเพื่อฝากข้อความไว้ได้เลยครับ</p>
+
+            <div class="mt-6 space-y-5">
+              <div>
+                <label for="sender-name" class="mb-2 block text-xs font-medium text-slate-300">ชื่อของคุณ</label>
+                <input
+                  id="sender-name"
+                  type="text"
+                  required
+                  placeholder="กรอกชื่อ-นามสกุล หรือชื่อบริษัท"
+                  class="w-full rounded-xl border border-slate-700 bg-surface-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label for="sender-email" class="mb-2 block text-xs font-medium text-slate-300">อีเมลสำหรับติดต่อกลับ</label>
+                <input
+                  id="sender-email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full rounded-xl border border-slate-700 bg-surface-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label for="sender-message" class="mb-2 block text-xs font-medium text-slate-300">ข้อความ</label>
+                <textarea
+                  id="sender-message"
+                  rows="5"
+                  required
+                  placeholder="พิมพ์ข้อความหรือรายละเอียดที่ต้องการติดต่อ..."
+                  class="w-full resize-none rounded-xl border border-slate-700 bg-surface-950 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-emerald-500"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-400"
+              >
+                <i class="fa-regular fa-paper-plane"></i>
+                ส่งข้อความ
+              </button>
+            </div>
+
+            <div id="form-feedback" class="hidden" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-surface-950 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-center sm:flex-row sm:text-left lg:px-8">
+      <div>
+        <p class="text-sm font-medium text-white">ศิวกรณ์ เอี่ยมทองคำ (เคน)</p>
+        <p class="mt-1 text-xs text-slate-500">
+          &copy; <span id="current-year"></span> Sivakorn Aiemthongkam • Developer Portfolio
+        </p>
+      </div>
+      <a href="index.html" class="text-xs text-slate-400 transition-colors hover:text-emerald-400">หน้าแรก</a>
+    </div>
+  </footer>
+
+  <!-- External Script -->
+  <script src="script.js"></script>
+</body>
+</html>
